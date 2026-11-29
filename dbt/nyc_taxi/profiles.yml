@@ -1,0 +1,19 @@
+# The same models run on DuckDB (laptop, CI) and BigQuery (cloud).
+# The pipeline CLI sets these variables; see .env.example.
+nyc_taxi:
+  target: "{{ env_var('DBT_TARGET', 'local') }}"
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', '../../data/warehouse/nyc_taxi.duckdb') }}"
+      schema: analytics
+      threads: 4
+    bigquery:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT_ID', 'set-GCP_PROJECT_ID') }}"
+      dataset: "{{ env_var('BQ_ANALYTICS_DATASET', 'nyc_taxi_analytics') }}"
+      location: "{{ env_var('GCP_REGION', 'us-central1') }}"
+      threads: 4
+      job_execution_timeout_seconds: 600
+      maximum_bytes_billed: 20000000000  # cost guardrail: any query over 20 GB fails

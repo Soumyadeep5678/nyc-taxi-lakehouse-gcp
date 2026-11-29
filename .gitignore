@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Data and warehouse (never commit data)
+data/
+
+# dbt
+dbt/nyc_taxi/target/
+dbt/nyc_taxi/dbt_packages/
+dbt/nyc_taxi/logs/
+dbt/nyc_taxi/.user.yml
+logs/
+
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate*
+terraform/terraform.tfvars
+terraform/.terraform.lock.hcl
+
+# Secrets and local config
+.env
+*.json.key
+service-account*.json
+
+# OS / editors
+.DS_Store
+._*
+.idea/
+.vscode/

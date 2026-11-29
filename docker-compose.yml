@@ -1,0 +1,24 @@
+# Local Airflow: `make airflow-up`, then open http://localhost:8080
+# The admin password is printed in the logs (`docker compose logs airflow | grep -i password`).
+services:
+  airflow:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.airflow
+    command: standalone
+    ports:
+      - "8080:8080"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/project/dags
+      PYTHONPATH: /opt/project/src
+      PIPELINE_PROJECT_DIR: /opt/project
+      SPARK_DRIVER_MEMORY: 3g
+      # Lets the Google client libraries use your `gcloud auth application-default login`.
+      GOOGLE_APPLICATION_CREDENTIALS: /home/airflow/.config/gcloud/application_default_credentials.json
+    volumes:
+      - .:/opt/project
+      - ${HOME}/.config/gcloud:/home/airflow/.config/gcloud:ro

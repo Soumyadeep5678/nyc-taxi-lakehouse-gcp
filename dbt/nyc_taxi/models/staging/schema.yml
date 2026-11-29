@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_trips
+    description: "Clean trips from the lake, one row per trip."
+    columns:
+      - name: trip_id
+        description: "SHA-256 of the fields that identify a trip; duplicates are removed in Spark."
+        tests: [unique, not_null]
+      - name: pickup_ts
+        tests: [not_null]
+      - name: pickup_zone_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_zones')
+                field: zone_id
+      - name: dropoff_zone_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('stg_zones')
+                field: zone_id
+      - name: payment_type
+        tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1, 2, 3, 4, 5, 6]
+                quote: false
+
+  - name: stg_zones
+    description: "The 265 TLC taxi zones."
+    columns:
+      - name: zone_id
+        tests: [unique, not_null]

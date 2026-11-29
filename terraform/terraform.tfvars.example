@@ -1,0 +1,4 @@
+project_id     = "your-project-id"
+bucket_name    = "your-project-id-taxi-lake"
+operator_email = "you@example.com"
+# region       = "us-central1"

@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: fct_trips
+    description: "One row per clean trip. Partitioned by pickup_date and clustered by zone in BigQuery."
+    columns:
+      - name: trip_id
+        tests: [unique, not_null]
+      - name: pickup_date
+        tests: [not_null]
+
+  - name: dim_zone
+    description: "Taxi zones with borough and an airport flag."
+    columns:
+      - name: zone_id
+        tests: [unique, not_null]
+
+  - name: dim_date
+    description: "One row per day with trips."
+    columns:
+      - name: date_day
+        tests: [unique, not_null]
+
+  - name: dim_payment_type
+    columns:
+      - name: payment_type
+        tests: [unique, not_null]
+
+  - name: agg_daily_borough
+    description: "Daily trips and revenue by pickup borough."
+    columns:
+      - name: trips
+        tests: [not_null]
+
+  - name: agg_hourly_demand
+    description: "Trips by day of week and hour of day."

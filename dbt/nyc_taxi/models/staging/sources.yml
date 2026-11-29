@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Loaded by the Python pipeline (DuckDB schema `raw` or BigQuery dataset `nyc_taxi_raw`)."
+    schema: "{{ env_var('RAW_SCHEMA', 'raw') }}"
+    tables:
+      - name: trips_clean
+        description: "Trips that passed every Spark quality rule. Partitioned by month in BigQuery."
+      - name: quality_reports
+        description: "One row per processed month: input rows, duplicates, rejects by reason."
