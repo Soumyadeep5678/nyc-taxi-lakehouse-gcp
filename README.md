@@ -194,4 +194,4 @@ tests/               41 tests: config, ingest, quality, loaders, Spark rules, en
 ## Data
 
 [NYC Taxi & Limousine Commission trip record data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page).
-Built by YOUR NAME as a portfolio project. MIT licence.
+
